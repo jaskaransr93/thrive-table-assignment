@@ -1,0 +1,33 @@
+import { defineConfig } from 'vite'
+import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+import viteReact from '@vitejs/plugin-react'
+import viteTsConfigPaths from 'vite-tsconfig-paths'
+import tailwindcss from '@tailwindcss/vite'
+
+const config = defineConfig({
+  plugins: [
+    // this is the plugin that enables path aliases
+    viteTsConfigPaths({
+      projects: ['./tsconfig.json'],
+    }),
+    tailwindcss(),
+    tanstackStart({
+      customViteReactPlugin: true,
+    }),
+    viteReact(),
+  ],
+  resolve: {
+    dedupe: ["react", "react-dom"],
+  },
+  test: {
+    environment: 'jsdom', // or 'happy-dom'
+    setupFiles: ['vitest-cleanup-after-each.ts'], // or .ts
+    include: ['src/**/*.{test,spec}.{js,jsx,ts,tsx}'],
+    globals: true, // Enable global test APIs like `describe`, `it`, etc.
+    clearMocks: true,
+    mockReset: true,
+    restoreMocks: true,
+  }
+})
+
+export default config
