@@ -1,7 +1,11 @@
-import { createRouter as createTanstackRouter } from '@tanstack/react-router'
+import { createRouter as createTanstackRouter, createMemoryHistory } from '@tanstack/react-router'
 
 // Import the generated route tree
 import { routeTree } from './routeTree.gen'
+
+const memoryHistory = createMemoryHistory({
+  initialEntries: ['/'],
+})
 
 // Create a new router instance
 export const createRouter = () => {
@@ -9,6 +13,7 @@ export const createRouter = () => {
     routeTree,
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
+    history: memoryHistory
   })
 }
 
