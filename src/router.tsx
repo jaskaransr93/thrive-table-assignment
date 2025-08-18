@@ -13,7 +13,8 @@ export const createRouter = () => {
     routeTree,
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
-    history: memoryHistory
+    history: memoryHistory,
+    basepath: '/thrive-table-assignment',
   })
 }
 
