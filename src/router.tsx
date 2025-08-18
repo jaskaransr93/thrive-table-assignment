@@ -14,7 +14,6 @@ export const createRouter = () => {
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
     history: memoryHistory,
-    basepath: '/thrive-table-assignment',
   })
 }
 

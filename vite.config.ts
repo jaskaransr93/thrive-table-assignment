@@ -5,8 +5,6 @@ import viteTsConfigPaths from 'vite-tsconfig-paths'
 import tailwindcss from '@tailwindcss/vite'
 
 const config = defineConfig({
-
-  base: '/thrive-table-assignment/',
   plugins: [
     // this is the plugin that enables path aliases
     viteTsConfigPaths({
@@ -15,7 +13,7 @@ const config = defineConfig({
     tailwindcss(),
     tanstackStart({
       customViteReactPlugin: true,
-      target: 'github-pages',
+      target: 'vercel',
       prerender: {
         enabled: true,
       }
