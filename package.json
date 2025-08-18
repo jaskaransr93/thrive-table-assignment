@@ -13,8 +13,8 @@
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d out"
+    "predeploy": "npm run build && cp -r .output/public dist",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
